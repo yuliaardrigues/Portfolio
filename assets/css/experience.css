@@ -1,0 +1,45 @@
+.experience {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex !important;
+  flex-direction: column !important;
+  /* FORÇA O ALINHAMENTO NA PAREDE ESQUERDA */
+  align-items: flex-start !important; 
+  text-align: left !important;
+  gap: 24px;
+}
+
+.experience li {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100%;
+}
+
+.experience .job-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px 0;
+}
+
+.experience .period {
+  font-size: 0.8rem;
+  color: #fff;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.experience .description {
+  font-size: 0.85rem;
+  color: #fff;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.9;
+  /* Garante que o texto longo não centralize as linhas */
+  text-align: left; 
+}

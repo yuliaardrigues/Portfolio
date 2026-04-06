@@ -1,0 +1,50 @@
+*{
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+}
+/* Fundo Dinâmico e Colorido */
+body {
+  margin: 0;
+  padding: 0;
+  /* Gradiente complexo inspirado na imagem */
+  background: 
+    radial-gradient(circle at 0% 0%, #ff00cc 0%, transparent 35%),
+    radial-gradient(circle at 100% 100%, #3333ff 0%, transparent 35%),
+    radial-gradient(circle at 100% 0%, #000 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, #5000ff 0%, transparent 40%),
+    #000; /* Cor de base preta */
+  background-attachment: fixed;
+}
+
+@font-face {
+  font-family: 'NeueMachina';
+  src: url('https://files.fontsme.com/n/706/18706/file/neuemachina-regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+a{
+  color: #fff;
+  text-decoration: none;
+}
+ a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.main{
+  margin: 1rem;
+  padding: 1rem;
+  color: #ffff;
+  background: rgba(255, 255, 255, 0.05); 
+  backdrop-filter: blur(15px);          
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid  rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@media only screen and (min-width: 768px) {
+  .main{
+    max-width: 1000px;
+    margin: 1rem auto;
+  }
+}
