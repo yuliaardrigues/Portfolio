@@ -1,0 +1,83 @@
+.gitlog {
+  position: relative;
+  list-style: none;
+  padding-left: 2.1rem;
+}
+
+.gitlog::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--mint), var(--violet), var(--magenta));
+  opacity: 0.5;
+}
+
+.gitlog li {
+  position: relative;
+  padding-bottom: 2.4rem;
+}
+
+.gitlog li:last-child {
+  padding-bottom: 0;
+}
+
+.gitlog li::before {
+  content: '';
+  position: absolute;
+  left: -2.1rem;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--mint);
+}
+
+.gitlog .commit-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  margin-bottom: 0.35rem;
+}
+
+.gitlog .commit-hash {
+  color: var(--magenta);
+}
+
+.gitlog .commit-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.gitlog .commit-org {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 0.6rem;
+}
+
+.gitlog .commit-body {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.gitlog .commit-body li {
+  padding: 0;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.gitlog .commit-body li::before {
+  display: none;
+}

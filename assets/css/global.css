@@ -1,50 +1,135 @@
-*{
-  box-sizing: border-box;
-  font-family: 'Open Sans', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0a0918;
+  --bg-soft: #120f26;
+  --surface: #171335;
+  --surface-hover: #1e1a42;
+  --line: rgba(255, 255, 255, 0.09);
+
+  --text: #f4f2ff;
+  --text-muted: #a9a3cf;
+  --text-faint: #6e6892;
+
+  --magenta: #ff3fa4;
+  --violet: #7c5cff;
+  --mint: #35e6c4;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --max-w: 880px;
+  --radius: 18px;
 }
-/* Fundo Dinâmico e Colorido */
-body {
+
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  /* Gradiente complexo inspirado na imagem */
-  background: 
-    radial-gradient(circle at 0% 0%, #ff00cc 0%, transparent 35%),
-    radial-gradient(circle at 100% 100%, #3333ff 0%, transparent 35%),
-    radial-gradient(circle at 100% 0%, #000 0%, transparent 50%),
-    radial-gradient(circle at 0% 100%, #5000ff 0%, transparent 40%),
-    #000; /* Cor de base preta */
-  background-attachment: fixed;
 }
 
-@font-face {
-  font-family: 'NeueMachina';
-  src: url('https://files.fontsme.com/n/706/18706/file/neuemachina-regular.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
+html {
+  scroll-behavior: smooth;
 }
-a{
-  color: #fff;
+
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 12% -10%, rgba(124, 92, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 100% 10%, rgba(255, 63, 164, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(53, 230, 196, 0.10), transparent 45%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
   text-decoration: none;
 }
- a:hover {
-  opacity: 1;
-  text-decoration: underline;
-}
-.main{
-  margin: 1rem;
-  padding: 1rem;
-  color: #ffff;
-  background: rgba(255, 255, 255, 0.05); 
-  backdrop-filter: blur(15px);          
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid  rgba(255, 255, 255, 0.1);
-  border-radius: 1rem;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
-@media only screen and (min-width: 768px) {
-  .main{
-    max-width: 1000px;
-    margin: 1rem auto;
-  }
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 3rem 0 0.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--mint);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+
+h2.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--magenta);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js-reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js-reveal-ready .reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+footer.site-footer {
+  text-align: center;
+  padding: 3rem 1.5rem 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-faint);
 }

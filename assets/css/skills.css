@@ -1,81 +1,91 @@
-.skills-container {
-  display: flex;
-  justify-content: flex-start; /* Alinha o bloco todo à esquerda */
-  gap: 40px;
-  text-align: left;
-  width: 100%;
-}
-
-.skills-column {
-  /* Não usamos flex: 1 para que elas não estiquem demais */
-}
-
-.skills-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 20px;
-}
-
-/* Grid dos ícones */
-.tools-grid {
+.skills-grid {
   display: grid;
-  grid-template-columns: repeat(2, 50px); /* Colunas fixas para os ícones */
-  gap: 20px;
-  font-size: 2.5rem;
-  color: #fff;
-  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
 }
 
-/* Estilo para o .NET Core */
-.dot-net {
-  font-size: 1.2rem;
-  font-weight: 800;
-  line-height: 1;
+.skills-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+}
+
+.skills-card h3 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.2rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tag-list li {
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.tag-list.tech li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tag-list.tech li i {
+  color: var(--mint);
+  font-size: 0.95rem;
+}
+
+.trait-list {
+  list-style: none;
   display: flex;
   flex-direction: column;
-}
-.dot-net span {
-  font-size: 0.6rem;
-  text-transform: uppercase;
+  gap: 0.7rem;
 }
 
-/* Lista de habilidades pessoais */
-.personal-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  /* Cria as duas colunas da lista */
-  grid-template-columns: auto auto; 
-  column-gap: 30px;
-  row-gap: 15px;
-  font-size: 0.85rem;
-  color: #fff;
-}
-
-.personal-list li {
+.trait-list li {
   position: relative;
-  padding-left: 15px;
-  line-height: 1.2;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
-/* O pontinho (bullet) branco */
-.personal-list li::before {
-  content: "•";
+.trait-list li::before {
+  content: '→';
   position: absolute;
   left: 0;
-  color: #fff;
-  font-weight: bold;
+  color: var(--magenta);
 }
 
-/* Responsividade */
-@media (max-width: 768px) {
-  .skills-container {
-    flex-direction: column;
-    gap: 30px;
-  }
-  .personal-list {
-    grid-template-columns: 1fr; /* No celular vira uma coluna só */
-  }
+.lang-list {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.lang-list li {
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.lang-list li span {
+  color: var(--mint);
+  margin-right: 0.4rem;
 }
